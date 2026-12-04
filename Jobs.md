@@ -1,6 +1,6 @@
 # Jobs de l’API
 
-Ce fichier est généré à partir du code par `npm run doc:jobs`. Il n’est pas versionné : il est régénéré, puis publié, à chaque changement de job.
+Modification
 
 Déclenchement :
 
