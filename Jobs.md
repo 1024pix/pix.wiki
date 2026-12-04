@@ -16,7 +16,14 @@ Sous la description de chaque job, une ligne rappelle son équipe, son déclench
 - **🪦 Dead letter queue** : un job qui échoue définitivement est conservé dans une file spéciale.
 - **⏳ Expiration** : durée au-delà de laquelle une exécution en cours est considérée comme expirée par pg-boss.
 
-Une dernière ligne indique si le job est **idempotent** (✅) ou non (⚠️), au sens fonctionnel : une seconde exécution, après une première exécution réussie avec les mêmes données, ne change rien d’observable par un utilisateur, un autre job ou un système externe (pas de second email, pas de second appel à un tiers, pas de résultat différent, pas d’échec du job). Les réécritures techniques que personne ne lit comme un changement, par exemple une date de mise à jour ou une nouvelle ligne qui en remplace une identique, ne comptent pas. pg-boss peut exécuter un même job plusieurs fois (nouvelle tentative après une erreur, déploiement, job déposé deux fois), un job non idempotent précise donc ce qu’une seconde exécution change. Ce statut est déclaré par l’équipe responsable du job ; il ne couvre ni les exécutions concurrentes ni la reprise après un échec en cours d’exécution.
+Une dernière ligne indique si le job est **idempotent** :
+
+- **✅ Idempotent** : relancer le job après une exécution réussie, avec les mêmes données, ne change rien d’observable par un utilisateur, un autre job ou un système externe.
+- **⚠️ Non idempotent** : une seconde exécution change quelque chose (second email, second appel à un tiers, résultat différent, échec du job). La ligne précise quoi.
+
+pg-boss peut exécuter un même job plusieurs fois : nouvelle tentative après une erreur, déploiement, job déposé deux fois.
+
+Ce statut est déclaré par l’équipe responsable du job. Les réécritures techniques (date de mise à jour, ligne remplacée par une identique) ne comptent pas. Les exécutions concurrentes et la reprise après un échec en cours d’exécution ne sont pas couvertes.
 
 ## certification/evaluation
 
