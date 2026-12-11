@@ -221,6 +221,14 @@ Notifie France Travail (Pôle emploi) du démarrage d'une participation à une c
 
 ⚠️ Non idempotent : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
 
+### ScheduleSendParticipationReminderJob
+
+Envoie un email à tous les participants qui ont un parcours démarré entre 11 et 5 jours.
+
+👥 équipe `prescription` · ⏰ Planifié · ⚙️ groupe `default` · 🎚️ activable par configuration · ⏳ expiration 20 h
+
+⚠️ Non idempotent : Une seconde exécution renvoie à nouveau un email aux utilisateurs, rien ne marque qu'un utilisateur a été relancé.
+
 ## prescription/learner-management
 
 ### anonymize-user.learners-and-campaign-participations.event-queue
@@ -375,7 +383,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 | `certification` | 10 | 6 | 4 |
 | `combinix` | 1 | 0 | 1 |
 | `contenu` | 3 | 2 | 1 |
-| `prescription` | 14 | 4 | 10 |
+| `prescription` | 15 | 4 | 11 |
 | `staff` | 4 | 3 | 1 |
 
 ### 👥 acces
@@ -422,6 +430,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 - ✅ `ParticipationResultCalculationJob`
 - ⚠️ `ParticipationSharedJob` : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
 - ⚠️ `ParticipationStartedJob` : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
+- ⚠️ `ScheduleSendParticipationReminderJob` : Une seconde exécution renvoie à nouveau un email aux utilisateurs, rien ne marque qu'un utilisateur a été relancé.
 - ✅ `anonymize-user.learners-and-campaign-participations.event-queue`
 - ✅ `ComputeCertificabilityJob`
 - ⚠️ `ImportFromFregataJob` : Le fichier est supprimé après l'import : une seconde exécution ne le trouve plus et passe l'import réussi au statut en erreur.
