@@ -45,30 +45,6 @@ Recalcule le score des certifications V3 d'une version de certification dont la 
 
 ## certification/session-management
 
-### CpfExportBuilderJob
-
-Génère le fichier XML compressé des résultats de certification d'un lot planifié par CpfExportPlannerJob, le dépose sur le stockage objet et marque les certifications comme exportées vers le CPF (Compte personnel de formation).
-
-👥 équipe `certification` · 📥 À la demande · ⚙️ groupe `default` · ⏳ expiration 20 h
-
-✅ Idempotent.
-
-### CpfExportPlannerJob
-
-Sélectionne périodiquement les certifications publiées éligibles au CPF (Compte personnel de formation) sur la période de référence, les répartit en lots et planifie un CpfExportBuilderJob par lot.
-
-👥 équipe `certification` · ⏰ Planifié · ⚙️ groupe `default` · 🎚️ activable par configuration · ⏳ expiration 20 h
-
-✅ Idempotent.
-
-### CpfExportSenderJob
-
-Envoie périodiquement par email, au destinataire configuré, les liens de téléchargement des fichiers d'export CPF (Compte personnel de formation) générés et non encore transmis.
-
-👥 équipe `certification` · ⏰ Planifié · ⚙️ groupe `default` · 🎚️ activable par configuration · ⏳ expiration 20 h
-
-⚠️ Non idempotent : Chaque exécution renvoie par email tous les liens des fichiers prêts à être transmis : rien ne marque un fichier comme déjà envoyé.
-
 ### PublishSessionJob
 
 Publie une session de certification lors d'une publication en masse de sessions demandée depuis Pix Admin.
@@ -380,7 +356,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 | `acces` | 4 | 3 | 1 |
 | `acquisition` | 2 | 2 | 0 |
 | `captains` | 1 | 1 | 0 |
-| `certification` | 10 | 6 | 4 |
+| `certification` | 7 | 4 | 3 |
 | `combinix` | 1 | 0 | 1 |
 | `contenu` | 3 | 2 | 1 |
 | `prescription` | 15 | 4 | 11 |
@@ -406,9 +382,6 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 
 - ✅ `CertificationCompletedJob`
 - ✅ `ScoreCertificationJob`
-- ✅ `CpfExportBuilderJob`
-- ✅ `CpfExportPlannerJob`
-- ⚠️ `CpfExportSenderJob` : Chaque exécution renvoie par email tous les liens des fichiers prêts à être transmis : rien ne marque un fichier comme déjà envoyé.
 - ⚠️ `PublishSessionJob` : Une seconde exécution échoue, car la session est déjà publiée.
 - ⚠️ `session-published.clea.event-queue` : Chaque exécution renvoie l'email de résultats à tous les référents CléA.
 - ⚠️ `session-published.prescriber.event-queue` : Chaque exécution renvoie l'email de résultats à tous les prescripteurs, avec un nouveau lien de téléchargement.
