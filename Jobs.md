@@ -79,11 +79,11 @@ Publie une session de certification lors d'une publication en masse de sessions 
 
 ✅ Idempotent.
 
-### anonymize-user.certification-results.event-queue
+### anonymize-users.certification-results.event-queue
 
 À l'anonymisation d'un compte Pix, détache le compte utilisateur de ses résultats de certification
 
-👥 équipe `certification` · 📣 Événement `anonymize-user.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
+👥 équipe `certification` · 📣 Événement `anonymize-users.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
 
 ✅ Idempotent.
 
@@ -115,11 +115,11 @@ Supprime périodiquement, par lots, les acquis (knowledge elements) des utilisat
 
 ## identity-access-management
 
-### anonymize-user.event-queue
+### anonymize-users.event-queue
 
 À l'anonymisation d'un utilisateur, anonymise son compte : données personnelles, méthodes d'authentification et données associées gérées par le contexte identité.
 
-👥 équipe `acces` · 📣 Événement `anonymize-user.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
+👥 équipe `acces` · 📣 Événement `anonymize-users.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
 
 ✅ Idempotent.
 
@@ -143,11 +143,11 @@ Recharge périodiquement le cache du référentiel pédagogique de l'API à part
 
 ## legal-documents
 
-### anonymize-user.legal-documents.event-queue
+### anonymize-users.legal-documents.event-queue
 
 À l'anonymisation d'un utilisateur, supprime ses acceptations de documents légaux (CGU, politique de confidentialité).
 
-👥 équipe `acces` · 📣 Événement `anonymize-user.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
+👥 équipe `acces` · 📣 Événement `anonymize-users.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
 
 ✅ Idempotent.
 
@@ -207,11 +207,11 @@ Envoie un email à tous les participants qui ont un parcours démarré entre 11 
 
 ## prescription/learner-management
 
-### anonymize-user.learners-and-campaign-participations.event-queue
+### anonymize-users.learners-and-campaign-participations.event-queue
 
 À l'anonymisation d'un utilisateur, anonymise ses prescrits (organization learners) et ses participations aux campagnes.
 
-👥 équipe `prescription` · 📣 Événement `anonymize-user.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
+👥 équipe `prescription` · 📣 Événement `anonymize-users.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
 
 ✅ Idempotent.
 
@@ -333,19 +333,19 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 
 ## team
 
-### anonymize-user.certification-center-membership.event-queue
+### anonymize-users.certification-center-membership.event-queue
 
 À l'anonymisation d'un utilisateur, généralise la date de dernier accès de ses rattachements à des centres de certification et les désactive.
 
-👥 équipe `acquisition` · 📣 Événement `anonymize-user.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
+👥 équipe `acquisition` · 📣 Événement `anonymize-users.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
 
 ✅ Idempotent.
 
-### anonymize-user.membership.event-queue
+### anonymize-users.membership.event-queue
 
 À l'anonymisation d'un utilisateur, généralise la date de dernier accès de ses rattachements à des organisations et les désactive.
 
-👥 équipe `acquisition` · 📣 Événement `anonymize-user.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
+👥 équipe `acquisition` · 📣 Événement `anonymize-users.requested` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
 
 ✅ Idempotent.
 
@@ -364,15 +364,15 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 
 ### 👥 acces
 
-- ✅ `anonymize-user.event-queue`
-- ✅ `anonymize-user.legal-documents.event-queue`
+- ✅ `anonymize-users.event-queue`
+- ✅ `anonymize-users.legal-documents.event-queue`
 - ✅ `ReplicationJob`
 - ⚠️ `AuditLoggingJob` : Chaque exécution renvoie les événements au service d'audit, qui les enregistre à nouveau.
 
 ### 👥 acquisition
 
-- ✅ `anonymize-user.certification-center-membership.event-queue`
-- ✅ `anonymize-user.membership.event-queue`
+- ✅ `anonymize-users.certification-center-membership.event-queue`
+- ✅ `anonymize-users.membership.event-queue`
 
 ### 👥 captains
 
@@ -386,7 +386,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 - ⚠️ `session-published.clea.event-queue` : Chaque exécution renvoie l'email de résultats à tous les référents CléA.
 - ⚠️ `session-published.prescriber.event-queue` : Chaque exécution renvoie l'email de résultats à tous les prescripteurs, avec un nouveau lien de téléchargement.
 - ✅ `organization-learners-deleted.certification-results.event-queue`
-- ✅ `anonymize-user.certification-results.event-queue`
+- ✅ `anonymize-users.certification-results.event-queue`
 
 ### 👥 combinix
 
@@ -404,7 +404,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 - ⚠️ `ParticipationSharedJob` : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
 - ⚠️ `ParticipationStartedJob` : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
 - ⚠️ `ScheduleSendParticipationReminderJob` : Une seconde exécution renvoie à nouveau un email aux utilisateurs, rien ne marque qu'un utilisateur a été relancé.
-- ✅ `anonymize-user.learners-and-campaign-participations.event-queue`
+- ✅ `anonymize-users.learners-and-campaign-participations.event-queue`
 - ✅ `ComputeCertificabilityJob`
 - ⚠️ `ImportFromFregataJob` : Le fichier est supprimé après l'import : une seconde exécution ne le trouve plus et passe l'import réussi au statut en erreur.
 - ⚠️ `ImportFromGenericFileJob` : Le fichier est supprimé après l'import : une seconde exécution ne le trouve plus et passe l'import réussi au statut en erreur.
