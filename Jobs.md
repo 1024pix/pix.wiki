@@ -181,22 +181,6 @@ Calcule et enregistre les résultats d'une participation à une campagne au mome
 
 ✅ Idempotent.
 
-### ParticipationSharedJob
-
-Envoie à France Travail (Pôle emploi) les résultats d'une participation à une campagne lorsque le participant les envoie, si l'organisation est France Travail.
-
-👥 équipe `prescription` · 📥 À la demande · ⚙️ groupe `default` · ⏳ expiration 20 h
-
-⚠️ Non idempotent : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
-
-### ParticipationStartedJob
-
-Notifie France Travail (Pôle emploi) du démarrage d'une participation à une campagne, si l'organisation est France Travail.
-
-👥 équipe `prescription` · 📥 À la demande · ⚙️ groupe `default` · ⏳ expiration 20 h
-
-⚠️ Non idempotent : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
-
 ### ScheduleSendParticipationReminderJob
 
 Envoie un email à tous les participants qui ont un parcours démarré entre 11 et 5 jours.
@@ -359,7 +343,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 | `certification` | 7 | 4 | 3 |
 | `combinix` | 1 | 0 | 1 |
 | `contenu` | 3 | 2 | 1 |
-| `prescription` | 15 | 4 | 11 |
+| `prescription` | 13 | 4 | 9 |
 | `staff` | 4 | 3 | 1 |
 
 ### 👥 acces
@@ -401,8 +385,6 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 ### 👥 prescription
 
 - ✅ `ParticipationResultCalculationJob`
-- ⚠️ `ParticipationSharedJob` : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
-- ⚠️ `ParticipationStartedJob` : Chaque exécution enregistre un nouvel envoi à France Travail pour la même participation.
 - ⚠️ `ScheduleSendParticipationReminderJob` : Une seconde exécution renvoie à nouveau un email aux utilisateurs, rien ne marque qu'un utilisateur a été relancé.
 - ✅ `anonymize-users.learners-and-campaign-participations.event-queue`
 - ✅ `ComputeCertificabilityJob`
