@@ -161,6 +161,16 @@ Supprime périodiquement, par lots, les conversations avec l'assistant IA et leu
 
 ✅ Idempotent.
 
+## lti
+
+### lti-campaign-participation.event-queue
+
+Lors du démarrage d’une campagne via LTI, enregistre la participation dans le domaine LTI et créé les lineitems sur la plateforme.
+
+👥 équipe `acces` · 📣 Événement `lti-campaign-participation.started` · ⚙️ groupe `default` · 🪦 dead letter queue · ⏳ expiration 20 h
+
+✅ Idempotent.
+
 ## maddo
 
 ### ReplicationJob
@@ -337,7 +347,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 
 | 👥 Équipe | Jobs | ✅ Idempotents | ⚠️ Non idempotents |
 | --- | --- | --- | --- |
-| `acces` | 4 | 3 | 1 |
+| `acces` | 5 | 4 | 1 |
 | `acquisition` | 2 | 2 | 0 |
 | `captains` | 1 | 1 | 0 |
 | `certification` | 7 | 4 | 3 |
@@ -350,6 +360,7 @@ Envoie un email via le fournisseur configuré. Tous les emails de l'API transite
 
 - ✅ `anonymize-users.event-queue`
 - ✅ `anonymize-users.legal-documents.event-queue`
+- ✅ `lti-campaign-participation.event-queue`
 - ✅ `ReplicationJob`
 - ⚠️ `AuditLoggingJob` : Chaque exécution renvoie les événements au service d'audit, qui les enregistre à nouveau.
 
